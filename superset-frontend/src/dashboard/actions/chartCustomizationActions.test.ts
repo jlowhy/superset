@@ -75,7 +75,7 @@ test('setInScopeStatusOfCustomizations filters null entries from chart_customiza
       tabsInScope: ['TAB-A'],
     },
   ]);
-  thunk(dispatch, getState, null);
+  thunk(dispatch, getState, undefined);
 
   // Should dispatch SET_IN_SCOPE_STATUS_OF_FILTERS for the matching filter
   expect(dispatch).toHaveBeenCalledWith(
@@ -124,7 +124,7 @@ test('setInScopeStatusOfCustomizations filters undefined entries from chart_cust
       tabsInScope: ['TAB-A'],
     },
   ]);
-  thunk(dispatch, getState, null);
+  thunk(dispatch, getState, undefined);
 
   const infoUpdateCall = dispatch.mock.calls.find(
     ([action]: [{ type: string }]) => action.type === DASHBOARD_INFO_UPDATED,
@@ -154,7 +154,7 @@ test('setInScopeStatusOfCustomizations handles config that is entirely null entr
       tabsInScope: [],
     },
   ]);
-  thunk(dispatch, getState, null);
+  thunk(dispatch, getState, undefined);
 
   // Should still dispatch the info update with an empty config
   const infoUpdateCall = dispatch.mock.calls.find(
@@ -179,7 +179,7 @@ test('setInScopeStatusOfCustomizations works with undefined metadata', () => {
       tabsInScope: [],
     },
   ]);
-  thunk(dispatch, getState, null);
+  thunk(dispatch, getState, undefined);
 
   const infoUpdateCall = dispatch.mock.calls.find(
     ([action]: [{ type: string }]) => action.type === DASHBOARD_INFO_UPDATED,
@@ -223,7 +223,7 @@ test('saveChartCustomization filters null entries from currentConfig before merg
   });
 
   const thunk = saveChartCustomization([customization], [], [], false);
-  await thunk(dispatch, getState, null);
+  await thunk(dispatch, getState, undefined);
 
   // DASHBOARD_INFO_UPDATED should have merged config without nulls
   const infoUpdateCall = dispatch.mock.calls.find(
@@ -269,5 +269,5 @@ test('saveChartCustomization filters null entries from oldConfig when resetDataM
   const thunk = saveChartCustomization([customization], [], [], true);
 
   // Should not throw when building oldCustomizationsById from null-containing config
-  await expect(thunk(dispatch, getState, null)).resolves.toBeDefined();
+  await expect(thunk(dispatch, getState, undefined)).resolves.toBeDefined();
 });

@@ -18,7 +18,7 @@
  */
 
 import { useCallback, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { setFilterConfiguration } from 'src/dashboard/actions/nativeFilters';
 import { saveChartCustomization } from 'src/dashboard/actions/chartCustomizationActions';
 import { SaveChangesType } from 'src/dashboard/components/nativeFilters/FiltersConfigModal/types';
@@ -43,7 +43,7 @@ export const useFilterConfigModal = ({
   dashboardId,
   initialFilterId,
 }: UseFilterConfigModalProps): UseFilterConfigModalReturn => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [isFilterConfigModalOpen, setIsFilterConfigModalOpen] = useState(false);
 
   const openFilterConfigModal = useCallback(() => {

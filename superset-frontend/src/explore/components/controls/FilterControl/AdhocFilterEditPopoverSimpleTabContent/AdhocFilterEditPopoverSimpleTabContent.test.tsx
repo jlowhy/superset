@@ -24,9 +24,8 @@ import {
   userEvent,
   waitFor,
 } from 'spec/helpers/testing-library';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import configureStore from 'redux-mock-store';
-
 import AdhocFilter from 'src/explore/components/controls/FilterControl/AdhocFilter';
 import {
   AGGREGATES,
@@ -116,8 +115,7 @@ const getAdvancedDataTypeTestProps = (overrides?: Record<string, unknown>) => {
 function setup(overrides?: Record<string, unknown>) {
   const onChange = jest.fn();
   const validHandler = jest.fn();
-  const spy = jest.spyOn(redux, 'useSelector');
-  spy.mockReturnValue({});
+  (redux.useSelector as unknown as jest.Mock).mockReturnValue({});
   const props = {
     adhocFilter: simpleAdhocFilter,
     onChange,
@@ -143,6 +141,13 @@ jest.mock('@superset-ui/core', () => ({
   isFeatureEnabled: jest.fn(),
 }));
 
+jest.mock('react-redux', () => ({
+  ...jest.requireActual('react-redux'),
+  useSelector: jest.fn(),
+}));
+
+const { useSelector: actualUseSelector } = jest.requireActual('react-redux');
+
 const mockedIsFeatureEnabled = isFeatureEnabled as jest.Mock;
 
 const ADVANCED_DATA_TYPE_ENDPOINT_VALID =
@@ -167,12 +172,17 @@ fetchMock.get(ADVANCED_DATA_TYPE_ENDPOINT_INVALID, {
   },
 });
 
-const mockStore = configureStore([thunk]);
+const mockStore = configureStore([thunk] as Parameters<
+  typeof configureStore
+>[0]);
 const store = mockStore({});
 
 let isFeatureEnabledMock: jest.SpyInstance;
 
 beforeEach(() => {
+  (redux.useSelector as unknown as jest.Mock).mockImplementation(
+    actualUseSelector,
+  );
   fetchMock.clearHistory();
   isFeatureEnabledMock = mockedIsFeatureEnabled.mockImplementation(
     (featureFlag: FeatureFlag) =>
@@ -733,8 +743,7 @@ test('advanced data type operator list should update after API response', async 
 test('dropdown should remain open when clicked after filter is configured', async () => {
   const onChange = jest.fn();
   const validHandler = jest.fn();
-  const spy = jest.spyOn(redux, 'useSelector');
-  spy.mockReturnValue({});
+  (redux.useSelector as unknown as jest.Mock).mockReturnValue({});
 
   const filterWithSubjectAndOperator = new AdhocFilter({
     expressionType: ExpressionTypes.Simple,

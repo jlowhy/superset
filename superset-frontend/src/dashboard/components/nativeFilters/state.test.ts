@@ -41,22 +41,24 @@ jest.mock('react-redux', () => {
 });
 
 beforeEach(() => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB_1'] },
-      dashboardLayout: {
-        present: {
-          'CHART-123': {
-            type: 'CHART',
-            meta: { chartId: 123 },
-            parents: ['ROOT_ID', 'TAB_1'],
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB_1'] },
+        dashboardLayout: {
+          present: {
+            'CHART-123': {
+              type: 'CHART',
+              meta: { chartId: 123 },
+              parents: ['ROOT_ID', 'TAB_1'],
+            },
+            TAB_1: { type: 'TAB', id: 'TAB_1' },
           },
-          TAB_1: { type: 'TAB', id: 'TAB_1' },
         },
-      },
-    };
-    return selector(mockState);
-  });
+      };
+      return selector(mockState);
+    },
+  );
 });
 
 test('useIsFilterInScope should return true for dividers (always in scope)', () => {
@@ -109,13 +111,15 @@ test('useIsFilterInScope should return false for filters with inactive rootPath'
 });
 
 test('useSelectFiltersInScope should return all filters in scope when no tabs exist', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: [] },
-      dashboardLayout: { present: {} },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: [] },
+        dashboardLayout: { present: {} },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filters: Filter[] = [
     {
@@ -152,13 +156,15 @@ test('useSelectFiltersInScope should return all filters in scope when no tabs ex
 // Tests for filter scope persistence when chartsInScope is missing
 // (Bug fix: filters incorrectly marked out of scope after editing non-scope properties)
 test('filter without chartsInScope should fall back to rootPath check', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB_1'] },
-      dashboardLayout: { present: {} },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB_1'] },
+        dashboardLayout: { present: {} },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_fallback',
@@ -178,13 +184,15 @@ test('filter without chartsInScope should fall back to rootPath check', () => {
 });
 
 test('filter with empty chartsInScope array should check rootPath', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB_1'] },
-      dashboardLayout: { present: {} },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB_1'] },
+        dashboardLayout: { present: {} },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_empty_charts',
@@ -205,13 +213,15 @@ test('filter with empty chartsInScope array should check rootPath', () => {
 });
 
 test('filter without chartsInScope and inactive rootPath should be out of scope', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB_1'] },
-      dashboardLayout: { present: {} },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB_1'] },
+        dashboardLayout: { present: {} },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_inactive',
@@ -231,13 +241,15 @@ test('filter without chartsInScope and inactive rootPath should be out of scope'
 });
 
 test('filter with ROOT_ID in rootPath should be in scope when chartsInScope is missing', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['ROOT_ID'] },
-      dashboardLayout: { present: {} },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['ROOT_ID'] },
+        dashboardLayout: { present: {} },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_root',
@@ -257,17 +269,19 @@ test('filter with ROOT_ID in rootPath should be in scope when chartsInScope is m
 });
 
 test('useSelectFiltersInScope correctly categorizes filters with missing chartsInScope', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB_1'] },
-      dashboardLayout: {
-        present: {
-          tab1: { type: 'TAB', id: 'TAB_1' },
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB_1'] },
+        dashboardLayout: {
+          present: {
+            tab1: { type: 'TAB', id: 'TAB_1' },
+          },
         },
-      },
-    };
-    return selector(mockState);
-  });
+      };
+      return selector(mockState);
+    },
+  );
 
   const filters: Filter[] = [
     {
@@ -326,40 +340,42 @@ test('filter with chartsInScope takes precedence over rootPath', () => {
 });
 
 test('filter should be hidden on excluded nested tab even when parent tab is active', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB-Parent1', 'TAB-P1_Child2'] },
-      dashboardLayout: {
-        present: {
-          'CHART-1': {
-            type: 'CHART',
-            meta: { chartId: 1 },
-            parents: ['ROOT_ID', 'TAB-Parent1', 'TAB-P1_Child1'],
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB-Parent1', 'TAB-P1_Child2'] },
+        dashboardLayout: {
+          present: {
+            'CHART-1': {
+              type: 'CHART',
+              meta: { chartId: 1 },
+              parents: ['ROOT_ID', 'TAB-Parent1', 'TAB-P1_Child1'],
+            },
+            'CHART-2': {
+              type: 'CHART',
+              meta: { chartId: 2 },
+              parents: ['ROOT_ID', 'TAB-Parent1', 'TAB-P1_Child1'],
+            },
+            'CHART-5': {
+              type: 'CHART',
+              meta: { chartId: 5 },
+              parents: ['ROOT_ID', 'TAB-Parent2'],
+            },
+            'CHART-6': {
+              type: 'CHART',
+              meta: { chartId: 6 },
+              parents: ['ROOT_ID', 'TAB-Parent2'],
+            },
+            'TAB-Parent1': { type: 'TAB', id: 'TAB-Parent1' },
+            'TAB-P1_Child1': { type: 'TAB', id: 'TAB-P1_Child1' },
+            'TAB-P1_Child2': { type: 'TAB', id: 'TAB-P1_Child2' },
+            'TAB-Parent2': { type: 'TAB', id: 'TAB-Parent2' },
           },
-          'CHART-2': {
-            type: 'CHART',
-            meta: { chartId: 2 },
-            parents: ['ROOT_ID', 'TAB-Parent1', 'TAB-P1_Child1'],
-          },
-          'CHART-5': {
-            type: 'CHART',
-            meta: { chartId: 5 },
-            parents: ['ROOT_ID', 'TAB-Parent2'],
-          },
-          'CHART-6': {
-            type: 'CHART',
-            meta: { chartId: 6 },
-            parents: ['ROOT_ID', 'TAB-Parent2'],
-          },
-          'TAB-Parent1': { type: 'TAB', id: 'TAB-Parent1' },
-          'TAB-P1_Child1': { type: 'TAB', id: 'TAB-P1_Child1' },
-          'TAB-P1_Child2': { type: 'TAB', id: 'TAB-P1_Child2' },
-          'TAB-Parent2': { type: 'TAB', id: 'TAB-Parent2' },
         },
-      },
-    };
-    return selector(mockState);
-  });
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_nested',
@@ -380,29 +396,31 @@ test('filter should be hidden on excluded nested tab even when parent tab is act
 });
 
 test('filter should be visible on included nested tab', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB-Parent1', 'TAB-P1_Child1'] },
-      dashboardLayout: {
-        present: {
-          'CHART-1': {
-            type: 'CHART',
-            meta: { chartId: 1 },
-            parents: ['ROOT_ID', 'TAB-Parent1', 'TAB-P1_Child1'],
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB-Parent1', 'TAB-P1_Child1'] },
+        dashboardLayout: {
+          present: {
+            'CHART-1': {
+              type: 'CHART',
+              meta: { chartId: 1 },
+              parents: ['ROOT_ID', 'TAB-Parent1', 'TAB-P1_Child1'],
+            },
+            'CHART-2': {
+              type: 'CHART',
+              meta: { chartId: 2 },
+              parents: ['ROOT_ID', 'TAB-Parent1', 'TAB-P1_Child1'],
+            },
+            'TAB-Parent1': { type: 'TAB', id: 'TAB-Parent1' },
+            'TAB-P1_Child1': { type: 'TAB', id: 'TAB-P1_Child1' },
+            'TAB-P1_Child2': { type: 'TAB', id: 'TAB-P1_Child2' },
           },
-          'CHART-2': {
-            type: 'CHART',
-            meta: { chartId: 2 },
-            parents: ['ROOT_ID', 'TAB-Parent1', 'TAB-P1_Child1'],
-          },
-          'TAB-Parent1': { type: 'TAB', id: 'TAB-Parent1' },
-          'TAB-P1_Child1': { type: 'TAB', id: 'TAB-P1_Child1' },
-          'TAB-P1_Child2': { type: 'TAB', id: 'TAB-P1_Child2' },
         },
-      },
-    };
-    return selector(mockState);
-  });
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_nested_visible',
@@ -423,27 +441,29 @@ test('filter should be visible on included nested tab', () => {
 });
 
 test('filter should be visible on top-level tab when charts have no nested parents', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB-Parent2'] },
-      dashboardLayout: {
-        present: {
-          'CHART-5': {
-            type: 'CHART',
-            meta: { chartId: 5 },
-            parents: ['ROOT_ID', 'TAB-Parent2'],
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB-Parent2'] },
+        dashboardLayout: {
+          present: {
+            'CHART-5': {
+              type: 'CHART',
+              meta: { chartId: 5 },
+              parents: ['ROOT_ID', 'TAB-Parent2'],
+            },
+            'CHART-6': {
+              type: 'CHART',
+              meta: { chartId: 6 },
+              parents: ['ROOT_ID', 'TAB-Parent2'],
+            },
+            'TAB-Parent2': { type: 'TAB', id: 'TAB-Parent2' },
           },
-          'CHART-6': {
-            type: 'CHART',
-            meta: { chartId: 6 },
-            parents: ['ROOT_ID', 'TAB-Parent2'],
-          },
-          'TAB-Parent2': { type: 'TAB', id: 'TAB-Parent2' },
         },
-      },
-    };
-    return selector(mockState);
-  });
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_top_level',
@@ -464,22 +484,24 @@ test('filter should be visible on top-level tab when charts have no nested paren
 });
 
 test('filter with chartsInScope referencing non-existent chart should still work', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB-Parent1'] },
-      dashboardLayout: {
-        present: {
-          'CHART-1': {
-            type: 'CHART',
-            meta: { chartId: 1 },
-            parents: ['ROOT_ID', 'TAB-Parent1'],
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB-Parent1'] },
+        dashboardLayout: {
+          present: {
+            'CHART-1': {
+              type: 'CHART',
+              meta: { chartId: 1 },
+              parents: ['ROOT_ID', 'TAB-Parent1'],
+            },
+            'TAB-Parent1': { type: 'TAB', id: 'TAB-Parent1' },
           },
-          'TAB-Parent1': { type: 'TAB', id: 'TAB-Parent1' },
         },
-      },
-    };
-    return selector(mockState);
-  });
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_missing_chart',
@@ -500,23 +522,25 @@ test('filter with chartsInScope referencing non-existent chart should still work
 });
 
 test('filter with mix of existing and non-existent charts in chartsInScope', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB-Parent2'] },
-      dashboardLayout: {
-        present: {
-          'CHART-1': {
-            type: 'CHART',
-            meta: { chartId: 1 },
-            parents: ['ROOT_ID', 'TAB-Parent1'],
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB-Parent2'] },
+        dashboardLayout: {
+          present: {
+            'CHART-1': {
+              type: 'CHART',
+              meta: { chartId: 1 },
+              parents: ['ROOT_ID', 'TAB-Parent1'],
+            },
+            'TAB-Parent1': { type: 'TAB', id: 'TAB-Parent1' },
+            'TAB-Parent2': { type: 'TAB', id: 'TAB-Parent2' },
           },
-          'TAB-Parent1': { type: 'TAB', id: 'TAB-Parent1' },
-          'TAB-Parent2': { type: 'TAB', id: 'TAB-Parent2' },
         },
-      },
-    };
-    return selector(mockState);
-  });
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_mixed_charts',
@@ -537,37 +561,38 @@ test('filter with mix of existing and non-existent charts in chartsInScope', () 
 });
 
 test('useChartCustomizationConfiguration ignores null items in metadata', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) =>
-    selector({
-      dashboardInfo: {
-        metadata: {
-          chart_customization_config: [
-            null,
-            {
-              id: 'CHART_CUSTOMIZATION-1',
-              name: 'Dynamic Group By',
-              type: ChartCustomizationType.ChartCustomization,
-              filterType: 'chart_customization_dynamic_groupby',
-              chartsInScope: [101],
-              scope: { rootPath: ['ROOT_ID'], excluded: [] },
-              controlValues: { canSelectMultiple: false },
-              defaultDataMask: {},
-              cascadeParentIds: [],
-              targets: [{ column: { name: 'status' }, datasetId: 1 }],
-              description: 'valid customization',
-            } satisfies ChartCustomization,
-          ],
-        },
-      },
-      dashboardLayout: {
-        present: {
-          'CHART-101': {
-            type: 'CHART',
-            meta: { chartId: 101 },
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) =>
+      selector({
+        dashboardInfo: {
+          metadata: {
+            chart_customization_config: [
+              null,
+              {
+                id: 'CHART_CUSTOMIZATION-1',
+                name: 'Dynamic Group By',
+                type: ChartCustomizationType.ChartCustomization,
+                filterType: 'chart_customization_dynamic_groupby',
+                chartsInScope: [101],
+                scope: { rootPath: ['ROOT_ID'], excluded: [] },
+                controlValues: { canSelectMultiple: false },
+                defaultDataMask: {},
+                cascadeParentIds: [],
+                targets: [{ column: { name: 'status' }, datasetId: 1 }],
+                description: 'valid customization',
+              } satisfies ChartCustomization,
+            ],
           },
         },
-      },
-    }),
+        dashboardLayout: {
+          present: {
+            'CHART-101': {
+              type: 'CHART',
+              meta: { chartId: 101 },
+            },
+          },
+        },
+      }),
   );
 
   const { result } = renderHook(() => useChartCustomizationConfiguration());
@@ -579,37 +604,38 @@ test('useChartCustomizationConfiguration ignores null items in metadata', () => 
 });
 
 test('useChartCustomizationConfiguration ignores undefined items in metadata', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) =>
-    selector({
-      dashboardInfo: {
-        metadata: {
-          chart_customization_config: [
-            undefined,
-            {
-              id: 'CHART_CUSTOMIZATION-1',
-              name: 'Dynamic Group By',
-              type: ChartCustomizationType.ChartCustomization,
-              filterType: 'chart_customization_dynamic_groupby',
-              chartsInScope: [101],
-              scope: { rootPath: ['ROOT_ID'], excluded: [] },
-              controlValues: { canSelectMultiple: false },
-              defaultDataMask: {},
-              cascadeParentIds: [],
-              targets: [{ column: { name: 'status' }, datasetId: 1 }],
-              description: 'valid customization',
-            } satisfies ChartCustomization,
-          ],
-        },
-      },
-      dashboardLayout: {
-        present: {
-          'CHART-101': {
-            type: 'CHART',
-            meta: { chartId: 101 },
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) =>
+      selector({
+        dashboardInfo: {
+          metadata: {
+            chart_customization_config: [
+              undefined,
+              {
+                id: 'CHART_CUSTOMIZATION-1',
+                name: 'Dynamic Group By',
+                type: ChartCustomizationType.ChartCustomization,
+                filterType: 'chart_customization_dynamic_groupby',
+                chartsInScope: [101],
+                scope: { rootPath: ['ROOT_ID'], excluded: [] },
+                controlValues: { canSelectMultiple: false },
+                defaultDataMask: {},
+                cascadeParentIds: [],
+                targets: [{ column: { name: 'status' }, datasetId: 1 }],
+                description: 'valid customization',
+              } satisfies ChartCustomization,
+            ],
           },
         },
-      },
-    }),
+        dashboardLayout: {
+          present: {
+            'CHART-101': {
+              type: 'CHART',
+              meta: { chartId: 101 },
+            },
+          },
+        },
+      }),
   );
 
   const { result } = renderHook(() => useChartCustomizationConfiguration());
@@ -673,13 +699,15 @@ function embeddedLayout(extras: Record<string, Record<string, unknown>> = {}) {
 }
 
 test('useIsFilterInScope: filter scoped to default tab is in-scope when activeTabs is empty', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: [] },
-      dashboardLayout: { present: embeddedLayout() },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: [] },
+        dashboardLayout: { present: embeddedLayout() },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_default_tab',
@@ -700,13 +728,15 @@ test('useIsFilterInScope: filter scoped to default tab is in-scope when activeTa
 });
 
 test('useIsFilterInScope: filter scoped only to non-default tab is out-of-scope when activeTabs is empty', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: [] },
-      dashboardLayout: { present: embeddedLayout() },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: [] },
+        dashboardLayout: { present: embeddedLayout() },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_other_tab',
@@ -727,13 +757,15 @@ test('useIsFilterInScope: filter scoped only to non-default tab is out-of-scope 
 });
 
 test('useIsFilterInScope: filter with rootPath to default tab is in-scope when activeTabs is empty', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: [] },
-      dashboardLayout: { present: embeddedLayout() },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: [] },
+        dashboardLayout: { present: embeddedLayout() },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_rootpath_default',
@@ -753,13 +785,15 @@ test('useIsFilterInScope: filter with rootPath to default tab is in-scope when a
 });
 
 test('useSelectFiltersInScope: only default-tab filters are in scope when activeTabs is empty (embedded hideTab)', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: [] },
-      dashboardLayout: { present: embeddedLayout() },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: [] },
+        dashboardLayout: { present: embeddedLayout() },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filters: Filter[] = [
     {
@@ -802,13 +836,15 @@ test('useSelectFiltersInScope: only default-tab filters are in scope when active
 });
 
 test('useSelectFiltersInScope: dividers are always in scope even when activeTabs is empty', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: [] },
-      dashboardLayout: { present: embeddedLayout() },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: [] },
+        dashboardLayout: { present: embeddedLayout() },
+      };
+      return selector(mockState);
+    },
+  );
 
   const items: (Filter | Divider)[] = [
     {
@@ -838,13 +874,15 @@ test('useSelectFiltersInScope: dividers are always in scope even when activeTabs
 });
 
 test('useSelectFiltersInScope: correctly scopes chartsInScope filters when activeTabs is populated', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: ['TAB-Company'] },
-      dashboardLayout: { present: embeddedLayout() },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: ['TAB-Company'] },
+        dashboardLayout: { present: embeddedLayout() },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filters: Filter[] = [
     {
@@ -891,23 +929,25 @@ test('useSelectFiltersInScope: correctly scopes chartsInScope filters when activ
 // of dashboardLayout, so the fallback can't silently regress.
 
 test('useIsFilterInScope: dashboard with no top-level tabs (root child is GRID_ID) treats filters as in-scope', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: [] },
-      dashboardLayout: {
-        present: {
-          ROOT_ID: { type: 'ROOT', id: 'ROOT_ID', children: ['GRID_ID'] },
-          GRID_ID: { type: 'GRID', id: 'GRID_ID', children: ['CHART-1'] },
-          'CHART-1': {
-            type: 'CHART',
-            meta: { chartId: 1 },
-            parents: ['ROOT_ID', 'GRID_ID'],
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: [] },
+        dashboardLayout: {
+          present: {
+            ROOT_ID: { type: 'ROOT', id: 'ROOT_ID', children: ['GRID_ID'] },
+            GRID_ID: { type: 'GRID', id: 'GRID_ID', children: ['CHART-1'] },
+            'CHART-1': {
+              type: 'CHART',
+              meta: { chartId: 1 },
+              parents: ['ROOT_ID', 'GRID_ID'],
+            },
           },
         },
-      },
-    };
-    return selector(mockState);
-  });
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_no_tabs',
@@ -929,13 +969,15 @@ test('useIsFilterInScope: dashboard with no top-level tabs (root child is GRID_I
 });
 
 test('useIsFilterInScope: missing dashboardLayout falls back without crashing', () => {
-  (useSelector as jest.Mock).mockImplementation((selector: Function) => {
-    const mockState = {
-      dashboardState: { activeTabs: [] },
-      dashboardLayout: { present: undefined },
-    };
-    return selector(mockState);
-  });
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => {
+      const mockState = {
+        dashboardState: { activeTabs: [] },
+        dashboardLayout: { present: undefined },
+      };
+      return selector(mockState);
+    },
+  );
 
   const filter: Filter = {
     id: 'filter_no_layout',
@@ -1019,8 +1061,8 @@ test('useIsFilterInScope: deeply nested tabs — default path includes inner-tab
   // ROOT → TABS-1 → [TAB-Outer1, TAB-Outer2]
   //                  └─ TAB-Outer1 → TABS-2 → [TAB-Inner1, TAB-Inner2]
   // Default path should be ['TAB-Outer1', 'TAB-Inner1'].
-  (useSelector as jest.Mock).mockImplementation((selector: Function) =>
-    selector(mockNestedTabsState([])),
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => selector(mockNestedTabsState([])),
   );
 
   const innerDefaultFilter: Filter = {
@@ -1057,8 +1099,8 @@ test('useIsFilterInScope: nested Tabs mounted under hideTab:true — outer ances
   // and dispatch setActiveTab. activeTabs holds only the inner id; without
   // ancestor merging, filters whose charts have tabParents=[outer, inner]
   // would be marked out-of-scope because the outer id is missing.
-  (useSelector as jest.Mock).mockImplementation((selector: Function) =>
-    selector(mockNestedTabsState(['TAB-Inner1'])),
+  (useSelector as unknown as jest.Mock).mockImplementation(
+    (selector: Function) => selector(mockNestedTabsState(['TAB-Inner1'])),
   );
 
   const innerActiveFilter: Filter = {

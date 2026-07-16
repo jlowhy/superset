@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import configureStore from 'redux-mock-store';
 import fetchMock from 'fetch-mock';
 import {
@@ -36,7 +36,9 @@ import AnnotationLayersListComponent from 'src/pages/AnnotationLayerList';
 const AnnotationLayersList =
   AnnotationLayersListComponent as unknown as React.FC<Record<string, any>>;
 
-const mockStore = configureStore([thunk]);
+const mockStore = configureStore([thunk] as Parameters<
+  typeof configureStore
+>[0]);
 const store = mockStore({});
 
 const layersInfoEndpoint = 'glob:*/api/v1/annotation_layer/_info*';

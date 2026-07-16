@@ -19,7 +19,7 @@
 import { render, screen, waitFor } from 'spec/helpers/testing-library';
 import { Provider } from 'react-redux';
 import configureStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { NativeFilterType } from '@superset-ui/core';
 import type { Filter } from '@superset-ui/core';
 import FilterValue from './FilterValue';
@@ -72,7 +72,9 @@ jest.mock('./state', () => ({
     mockUseTransitiveParentIds(...args),
 }));
 
-const mockStore = configureStore([thunk]);
+const mockStore = configureStore([thunk] as Parameters<
+  typeof configureStore
+>[0]);
 
 const createMockFilter = (overrides: Partial<Filter> = {}): Filter => ({
   id: 'NATIVE_FILTER-1',

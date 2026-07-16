@@ -74,11 +74,11 @@ export function saveChartCustomization(
 ): ThunkAction<
   Promise<{ result: Partial<DashboardInfo>; last_modified_time: number }>,
   RootState,
-  null,
+  undefined,
   AnyAction
 > {
   return async function (
-    dispatch: ThunkDispatch<RootState, null, AnyAction>,
+    dispatch: ThunkDispatch<RootState, undefined, AnyAction>,
     getState: () => RootState,
   ) {
     const { id, metadata } = getState().dashboardInfo;
@@ -226,8 +226,8 @@ export function loadChartCustomizationData(
   itemId: string,
   datasetId: string,
   columnName: string | string[],
-): ThunkAction<Promise<void>, RootState, null, AnyAction> {
-  return async (dispatch: ThunkDispatch<RootState, null, AnyAction>) => {
+): ThunkAction<Promise<void>, RootState, undefined, AnyAction> {
+  return async (dispatch: ThunkDispatch<RootState, undefined, AnyAction>) => {
     if (!datasetId || !columnName) {
       return;
     }
@@ -309,9 +309,9 @@ export function setInScopeStatusOfCustomizations(
     chartsInScope: number[];
     tabsInScope: string[];
   }[],
-): ThunkAction<void, RootState, null, AnyAction> {
+): ThunkAction<void, RootState, undefined, AnyAction> {
   return (
-    dispatch: ThunkDispatch<RootState, null, AnyAction>,
+    dispatch: ThunkDispatch<RootState, undefined, AnyAction>,
     getState: () => RootState,
   ) => {
     const { filters } = getState().nativeFilters;

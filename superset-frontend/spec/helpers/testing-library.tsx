@@ -54,7 +54,10 @@ type Options = Omit<RenderOptions, 'queries'> & {
   useTheme?: boolean;
   initialState?: {};
   reducers?: {};
-  store?: Store;
+  // Generic test helper accepts stores with arbitrary state/action unions;
+  // Store is invariant on its action type so a concrete union is not assignable
+  // to Store<unknown, UnknownAction>.
+  store?: Store<any, any>;
 };
 
 const themeController = new ThemeController({ themeObject });

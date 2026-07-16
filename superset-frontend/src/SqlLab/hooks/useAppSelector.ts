@@ -18,7 +18,14 @@
  */
 import { useSelector, type TypedUseSelectorHook } from 'react-redux';
 import type { RootState } from 'src/views/store';
+import type { SqlLabRootState } from 'src/SqlLab/types';
 
 // Keep this hook free of runtime imports from src/views/store for the same
 // Module Federation version-skew case handled by useAppDispatch.
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
+
+// Typed against SqlLabRootState. Unlike raw `useSelector`, TypedUseSelectorHook
+// applies NoInfer to the equality function, so passing `shallowEqual` does not
+// widen the selected value to `any`.
+export const useSqlLabSelector: TypedUseSelectorHook<SqlLabRootState> =
+  useSelector;

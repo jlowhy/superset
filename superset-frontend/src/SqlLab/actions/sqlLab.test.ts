@@ -18,7 +18,7 @@
  */
 import fetchMock from 'fetch-mock';
 import configureMockStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import type { ThunkDispatch } from 'redux-thunk';
 import type { AnyAction } from 'redux';
 import { waitFor } from 'spec/helpers/testing-library';
@@ -49,7 +49,7 @@ const typedInitialState = initialState as unknown as SqlLabRootState;
 
 type DispatchExts = ThunkDispatch<SqlLabRootState, undefined, AnyAction>;
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureMockStore>[0];
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const mockStore = configureMockStore<any, DispatchExts>(middlewares);
 

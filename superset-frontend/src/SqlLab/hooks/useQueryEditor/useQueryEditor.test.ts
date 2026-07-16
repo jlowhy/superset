@@ -17,14 +17,14 @@
  * under the License.
  */
 import configureStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { initialState, defaultQueryEditor } from 'src/SqlLab/fixtures';
 import { renderHook } from '@testing-library/react';
 import { createWrapper } from 'spec/helpers/testing-library';
 
 import useQueryEditor from '.';
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureStore>[0];
 const mockStore = configureStore(middlewares);
 
 test('returns selected queryEditor values', () => {

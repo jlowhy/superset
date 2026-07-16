@@ -24,7 +24,7 @@ import {
   waitFor,
 } from 'spec/helpers/testing-library';
 import configureMockStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import {
   DndColumnSelect,
   DndColumnSelectProps,
@@ -48,7 +48,7 @@ jest.mock('src/components/SQLEditorWithValidation', () => ({
   ),
 }));
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureMockStore>[0];
 const mockStore = configureMockStore(middlewares);
 
 const defaultProps: DndColumnSelectProps = {

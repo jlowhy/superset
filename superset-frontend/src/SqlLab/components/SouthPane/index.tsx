@@ -19,6 +19,7 @@
 import { createRef, useCallback, useMemo } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
 import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
+import { useSqlLabSelector } from 'src/SqlLab/hooks/useAppSelector';
 import { nanoid } from 'nanoid';
 import Tabs from '@superset-ui/core/components/Tabs';
 import { t } from '@apache-superset/core/translation';
@@ -108,8 +109,8 @@ const SouthPane = ({
   const theme = useTheme();
   const dispatch = useAppDispatch();
   const viewItems = useViews(ViewLocations.sqllab.panels) || [];
-  const { offline, tables } = useSelector(
-    ({ sqlLab: { offline, tables } }: SqlLabRootState) => ({
+  const { offline, tables } = useSqlLabSelector(
+    ({ sqlLab: { offline, tables } }) => ({
       offline,
       tables,
     }),

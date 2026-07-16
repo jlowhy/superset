@@ -17,7 +17,7 @@
  * under the License.
  */
 import configureStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { bindActionCreators } from 'redux';
 
 import {
@@ -71,7 +71,7 @@ jest.mock('@superset-ui/core/components/TreeSelect', () => ({
   ),
 }));
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureStore>[0];
 const mockStore = configureStore(middlewares);
 const initialState = {
   chart: {},

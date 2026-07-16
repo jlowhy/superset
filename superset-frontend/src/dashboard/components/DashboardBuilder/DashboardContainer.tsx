@@ -28,7 +28,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import { useDispatch, useSelector, shallowEqual } from 'react-redux';
+import { useSelector, shallowEqual } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { createSelector } from '@reduxjs/toolkit';
 import { isEqual } from 'lodash-es';
 import {
@@ -141,7 +142,7 @@ const useRenderedChartIds = () => {
 const TOP_OF_PAGE_RANGE = 220;
 
 const DashboardContainer: FC<DashboardContainerProps> = ({ topLevelTabs }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const dashboardLayout = useSelector<RootState, DashboardLayout>(
     state => state.dashboardLayout.present,

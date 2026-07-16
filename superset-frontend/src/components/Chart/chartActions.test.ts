@@ -40,7 +40,7 @@ import { handleChartDataResponse } from 'src/components/Chart/chartAction';
 import * as dataMaskActions from 'src/dataMask/actions';
 
 import configureMockStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { initialState } from 'src/SqlLab/fixtures';
 
 interface MockState {
@@ -60,7 +60,7 @@ interface MockState {
   };
 }
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureMockStore>[0];
 const mockStore = configureMockStore(middlewares);
 
 const mockGetState = (): MockState => ({

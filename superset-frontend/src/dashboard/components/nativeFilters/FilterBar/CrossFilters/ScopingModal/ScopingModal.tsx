@@ -17,7 +17,8 @@
  * under the License.
  */
 import { useCallback, useMemo, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { t } from '@apache-superset/core/translation';
 import { isDefined, NativeFilterScope } from '@superset-ui/core';
 import { Modal } from '@superset-ui/core/components';
@@ -80,7 +81,7 @@ export const ScopingModal = ({
   isVisible,
   closeModal,
 }: ScopingModalProps) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const chartLayoutItems = useChartLayoutItems();
   const chartIds = useChartIds();
   const [currentChartId, setCurrentChartId] = useState(initialChartId);

@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { Provider } from 'react-redux';
 import configureStore from 'redux-mock-store';
 
@@ -27,7 +27,9 @@ import DateFilterLabel from '..';
 import { DateFilterControlProps } from '../types';
 import { DateFilterTestKey } from '../utils';
 
-const mockStore = configureStore([thunk]);
+const mockStore = configureStore([thunk] as Parameters<
+  typeof configureStore
+>[0]);
 
 const defaultProps = {
   onChange: jest.fn(),

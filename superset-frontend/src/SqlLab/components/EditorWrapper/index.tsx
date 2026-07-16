@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo, memo } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
 import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { usePrevious } from '@superset-ui/core';
@@ -29,10 +29,12 @@ import { queryEditorSetSelectedText } from 'src/SqlLab/actions/sqlLab';
 import type { KeyboardShortcut } from 'src/SqlLab/components/KeyboardShortcutButton';
 import useQueryEditor from 'src/SqlLab/hooks/useQueryEditor';
 import { SqlLabRootState, type CursorPosition } from 'src/SqlLab/types';
-import { EditorHost } from 'src/core/editors';
+import { EditorHost as BaseEditorHost } from 'src/core/editors';
 import { registerEditorHandle, unregisterEditorHandle } from 'src/core/sqlLab';
 import { useAnnotations } from './useAnnotations';
 import { useKeywords } from './useKeywords';
+
+const EditorHost = memo(BaseEditorHost);
 
 type EditorHandle = editors.EditorHandle;
 type EditorHotkey = editors.EditorHotkey;
@@ -162,6 +164,12 @@ const EditorWrapper = ({
   const theme = useTheme();
   const editorHandleRef = useRef<EditorHandle | null>(null);
 
+  // Keep the latest cursor position in a ref so handleEditorReady can read it
+  // without depending on it. Otherwise a cursor position change would produce a
+  // new onReady callback and force EditorHost to re-render on every cursor move.
+  const cursorPositionRef = useRef(cursorPosition);
+  cursorPositionRef.current = cursorPosition;
+
   // The editor changeSelection is called multiple times in a row,
   // faster than React reconciliation process, so the selected text
   // needs to be stored out of the state to ensure changes to it
@@ -258,12 +266,12 @@ const EditorWrapper = ({
       // Register handle for SQL Lab API access
       registerEditorHandle(queryEditorId, handle);
       // Set initial cursor position
-      const { row, column } = cursorPosition;
+      const { row, column } = cursorPositionRef.current;
       handle.moveCursorToPosition({ line: row, column });
       handle.focus();
       handle.scrollToLine(row);
     },
-    [cursorPosition, queryEditorId],
+    [queryEditorId],
   );
 
   // Unregister editor handle on unmount

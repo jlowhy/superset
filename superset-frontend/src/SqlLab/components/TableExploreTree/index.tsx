@@ -25,8 +25,9 @@ import {
   type ChangeEvent,
   useMemo,
 } from 'react';
-import { useSelector, shallowEqual } from 'react-redux';
+import { shallowEqual } from 'react-redux';
 import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
+import { useSqlLabSelector } from 'src/SqlLab/hooks/useAppSelector';
 import { styled, css, useTheme } from '@apache-superset/core/theme';
 import { t } from '@apache-superset/core/translation';
 import AutoSizer from 'react-virtualized-auto-sizer';
@@ -40,7 +41,6 @@ import {
   Empty,
   Button,
 } from '@superset-ui/core/components';
-import type { SqlLabRootState } from 'src/SqlLab/types';
 import useQueryEditor from 'src/SqlLab/hooks/useQueryEditor';
 import { addTable, removeTables } from 'src/SqlLab/actions/sqlLab';
 import {
@@ -167,10 +167,7 @@ const TableExploreTree: React.FC<Props> = ({ queryEditorId }) => {
   const dispatch = useAppDispatch();
   const theme = useTheme();
   const treeRef = useRef<TreeApi<TreeNodeData>>(null);
-  const tables = useSelector(
-    ({ sqlLab }: SqlLabRootState) => sqlLab.tables,
-    shallowEqual,
-  );
+  const tables = useSqlLabSelector(({ sqlLab }) => sqlLab.tables, shallowEqual);
   const queryEditor = useQueryEditor(queryEditorId, [
     'dbId',
     'catalog',

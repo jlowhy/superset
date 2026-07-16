@@ -19,7 +19,6 @@
 import { renderHook } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import configureStore from 'redux-mock-store';
-import { createElement } from 'react';
 import type { ReactNode } from 'react';
 import type {
   DataMaskStateWithId,
@@ -35,8 +34,9 @@ const mockStore = configureStore([]);
 
 const buildWrapper = (filters: FilterConfigMap) => {
   const store = mockStore({ nativeFilters: { filters } });
-  return ({ children }: { children: ReactNode }) =>
-    createElement(Provider, { store }, children);
+  return ({ children }: { children: ReactNode }) => (
+    <Provider store={store}>{children}</Provider>
+  );
 };
 
 test('resolveTransitiveParentIds returns empty for a filter with no parents', () => {

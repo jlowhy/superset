@@ -17,7 +17,8 @@
  * under the License.
  */
 import { useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { t } from '@apache-superset/core/translation';
 import {
   FeatureFlag,
@@ -72,7 +73,7 @@ export const useHeaderReportMenuItems = ({
   showReportModal,
   setCurrentReportDeleting,
 }: HeaderReportProps): MenuItem | null => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const resourceId = dashboardId || chart?.id;
   const resourceType = dashboardId
     ? CreationMethod.Dashboards

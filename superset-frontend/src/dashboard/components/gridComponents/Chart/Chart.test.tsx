@@ -38,6 +38,11 @@ jest.mock('src/components/Chart/ChartContainer', () => {
   return { __esModule: true, default: MockChartContainer };
 });
 
+jest.mock('redux', () => ({
+  ...jest.requireActual('redux'),
+  bindActionCreators: jest.fn(),
+}));
+
 const props = {
   id: queryId,
   width: 100,
@@ -118,7 +123,7 @@ const toggleExpandSlice = jest.fn();
 const setFocusedFilterField = jest.fn();
 const unsetFocusedFilterField = jest.fn();
 beforeAll(() => {
-  jest.spyOn(redux, 'bindActionCreators').mockImplementation(() => ({
+  (redux.bindActionCreators as jest.Mock).mockImplementation(() => ({
     refreshChart,
     logEvent,
     changeFilter,

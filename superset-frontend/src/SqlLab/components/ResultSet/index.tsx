@@ -29,6 +29,7 @@ import {
 import AutoSizer from 'react-virtualized-auto-sizer';
 import { shallowEqual, useSelector } from 'react-redux';
 import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
+import { useSqlLabSelector } from 'src/SqlLab/hooks/useAppSelector';
 import { useHistory } from 'react-router-dom';
 import { pick } from 'lodash-es';
 import {
@@ -174,8 +175,8 @@ const ResultSet = ({
     (state: SqlLabRootState) =>
       state.common?.conf?.CSV_STREAMING_ROW_THRESHOLD || 1000,
   );
-  const query = useSelector(
-    ({ sqlLab: { queries } }: SqlLabRootState) =>
+  const query = useSqlLabSelector(
+    ({ sqlLab: { queries } }) =>
       pick(queries[queryId], [
         'id',
         'errorMessage',

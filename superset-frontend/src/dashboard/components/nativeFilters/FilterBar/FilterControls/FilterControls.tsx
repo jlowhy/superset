@@ -49,7 +49,8 @@ import {
   InPortal,
   OutPortal,
 } from 'react-reverse-portal';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import {
   useDashboardHasTabs,
   useSelectFiltersInScope,
@@ -154,7 +155,7 @@ const FilterControls: FC<FilterControlsProps> = ({
   hideHeader = false,
 }) => {
   const theme = useTheme();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const filterBarOrientation = useSelector<RootState, FilterBarOrientation>(
     ({ dashboardInfo }) => dashboardInfo.filterBarOrientation,
   );

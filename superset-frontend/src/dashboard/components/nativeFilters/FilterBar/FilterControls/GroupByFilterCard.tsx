@@ -45,7 +45,8 @@ import {
   FormItem,
 } from '@superset-ui/core/components';
 import { propertyComparator } from '@superset-ui/core/components/Select/utils';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { RootState } from 'src/dashboard/types';
 import { setPendingChartCustomization } from 'src/dashboard/actions/chartCustomizationActions';
 import { TooltipWithTruncation } from 'src/dashboard/components/nativeFilters/FilterCard/TooltipWithTruncation';
@@ -298,7 +299,7 @@ const GroupByFilterCard: FC<GroupByFilterCardProps> = ({
   >([]);
   const [datasetName, setDatasetName] = useState<string | undefined>();
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const isHorizontalLayout = orientation === 'horizontal';
 

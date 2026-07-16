@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import configureStore from 'redux-mock-store';
 import fetchMock from 'fetch-mock';
 import {
@@ -102,7 +102,7 @@ const renderList = (props = {}, storeOverrides = {}) =>
     </MemoryRouter>,
     {
       useRedux: true,
-      store: configureStore([thunk])({
+      store: configureStore([thunk] as Parameters<typeof configureStore>[0])({
         user: {
           ...mockUser,
           roles: { Admin: [['can_write', 'SavedQuery']] },

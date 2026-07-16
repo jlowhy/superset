@@ -24,7 +24,7 @@ import {
   act,
 } from 'spec/helpers/testing-library';
 import { QueryEditor } from 'src/SqlLab/types';
-import { Store } from 'redux';
+import { Store, AnyAction } from 'redux';
 import { initialState, defaultQueryEditor } from 'src/SqlLab/fixtures';
 import EditorWrapper from 'src/SqlLab/components/EditorWrapper';
 import type { editors } from '@apache-superset/core';
@@ -125,7 +125,10 @@ describe('EditorWrapper', () => {
     const updatedCursorPosition = { row: 1, column: 9 };
     act(() => {
       store.dispatch(
-        queryEditorSetCursorPosition(defaultQueryEditor, updatedCursorPosition),
+        queryEditorSetCursorPosition(
+          defaultQueryEditor,
+          updatedCursorPosition,
+        ) as AnyAction,
       );
     });
     // Cursor position change should NOT trigger a re-render
@@ -133,7 +136,7 @@ describe('EditorWrapper', () => {
 
     const renderCountBeforeDb = MockEditorHost.mock.calls.length;
     act(() => {
-      store.dispatch(queryEditorSetDb(defaultQueryEditor, 2));
+      store.dispatch(queryEditorSetDb(defaultQueryEditor, 2) as AnyAction);
     });
     // DB change SHOULD trigger a re-render
     await waitFor(() =>
@@ -147,7 +150,10 @@ describe('EditorWrapper', () => {
     const store = createStore(initialState, reducerIndex);
     // Set initial selected text in store
     store.dispatch(
-      queryEditorSetSelectedText(defaultQueryEditor, 'SELECT * FROM table'),
+      queryEditorSetSelectedText(
+        defaultQueryEditor,
+        'SELECT * FROM table',
+      ) as AnyAction,
     );
     setup(defaultQueryEditor, store);
 

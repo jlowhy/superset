@@ -26,7 +26,8 @@ import {
   memo,
 } from 'react';
 
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { uniqWith } from 'lodash-es';
 import cx from 'classnames';
 import { t } from '@apache-superset/core/translation';
@@ -106,7 +107,7 @@ const sortByStatus = (indicators: Indicator[]): Indicator[] => {
 const indicatorsInitialState: Indicator[] = [];
 
 export const FiltersBadge = ({ chartId }: FiltersBadgeProps) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const isAutoRefreshing = useIsAutoRefreshing();
   const datasources = useSelector<RootState, RootState['datasources']>(
     state => state.datasources,

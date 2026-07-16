@@ -17,7 +17,7 @@
  * under the License.
  */
 import configureStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { fireEvent, render } from 'spec/helpers/testing-library';
 import { Store } from 'redux';
 import {
@@ -30,7 +30,7 @@ import EstimateQueryCostButton, {
   EstimateQueryCostButtonProps,
 } from 'src/SqlLab/components/EstimateQueryCostButton';
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureStore>[0];
 const mockStore = configureStore(middlewares);
 
 jest.mock('@superset-ui/core/components/Select/Select', () => () => (

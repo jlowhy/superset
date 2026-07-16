@@ -25,7 +25,7 @@ import {
   ChartCustomization,
   ChartCustomizationDivider,
 } from '@superset-ui/core';
-import { Dispatch } from 'redux';
+import { Dispatch, AnyAction } from 'redux';
 import { RootState } from 'src/dashboard/types';
 import { cloneDeep } from 'lodash-es';
 import { setDataMaskForFilterChangesComplete } from 'src/dataMask/actions';
@@ -71,7 +71,7 @@ const isFilterChangesEmpty = (filterChanges: SaveFilterChangesType) =>
 
 export const setFilterConfiguration =
   (filterChanges: SaveFilterChangesType) =>
-  async (dispatch: Dispatch, getState: () => RootState) => {
+  async (dispatch: Dispatch<AnyAction>, getState: () => RootState) => {
     if (isFilterChangesEmpty(filterChanges)) {
       return;
     }
@@ -113,7 +113,7 @@ export const setInScopeStatusOfFilters =
       tabsInScope: string[];
     }[],
   ) =>
-  async (dispatch: Dispatch, getState: () => RootState) => {
+  async (dispatch: Dispatch<AnyAction>, getState: () => RootState) => {
     const filters = getState().nativeFilters?.filters;
     const filtersWithScopes = filterScopes.map(scope => ({
       ...filters[scope.filterId],

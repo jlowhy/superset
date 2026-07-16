@@ -28,7 +28,8 @@ import {
 import { Dispatch } from 'redux';
 import { nanoid } from 'nanoid';
 import rison from 'rison';
-import { connect, useDispatch } from 'react-redux';
+import { connect } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { useHistory } from 'react-router-dom';
 import {
   InfoTooltip,
@@ -224,7 +225,7 @@ const SaveModal = ({
   isVisible,
   metadata,
 }: SaveModalProps) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const history = useHistory();
   const theme = useTheme();
 
