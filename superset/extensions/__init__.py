@@ -52,6 +52,8 @@ from superset.utils.feature_flag_manager import FeatureFlagManager
 from superset.utils.machine_auth import MachineAuthProviderFactory
 from superset.utils.profiler import SupersetProfiler
 
+logger = logging.getLogger(__name__)
+
 # Apply MariaDB DDL fix early in the import chain
 try:
     apply_mariadb_ddl_fix()
@@ -128,8 +130,16 @@ class UIManifestProcessor:
                 # templates
                 full_manifest = json.load(f)
                 self.manifest = full_manifest.get("entrypoints", {})
-        except Exception:  # pylint: disable=broad-except  # noqa: S110
-            pass
+        except FileNotFoundError:
+            # The frontend bundle may not be built yet (common in development);
+            # fall back to the existing manifest without alarming the operator.
+            logger.debug("UI manifest not found at %s", self.manifest_file)
+        except (json.JSONDecodeError, OSError) as ex:
+            # A malformed or unreadable manifest silently breaks asset loading,
+            # so surface it rather than swallowing it.
+            logger.warning(
+                "Failed to parse UI manifest at %s: %s", self.manifest_file, ex
+            )
 
     def get_manifest_files(self, bundle: str, asset_type: str) -> list[str]:
         if self.app and self.app.debug:
