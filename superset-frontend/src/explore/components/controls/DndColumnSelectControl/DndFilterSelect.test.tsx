@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import configureStore from 'redux-mock-store';
 
 import {
@@ -90,7 +90,9 @@ const baseFormData = {
   datasource: 'table__1',
 };
 
-const mockStore = configureStore([thunk]);
+const mockStore = configureStore([thunk] as Parameters<
+  typeof configureStore
+>[0]);
 const store = mockStore({ explore: {} });
 
 function setup({

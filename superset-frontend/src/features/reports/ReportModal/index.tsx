@@ -29,7 +29,8 @@ import { t } from '@apache-superset/core/translation';
 import { getClientErrorObject, VizType } from '@superset-ui/core';
 import { Alert } from '@apache-superset/core/components';
 import { SupersetTheme } from '@apache-superset/core/theme';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import {
   editReport,
   subscribeReport,
@@ -157,7 +158,7 @@ function ReportModal({
   );
   const [cronError, setCronError] = useState<CronError>();
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   // Report fetch logic
   const report = useSelector<any, ReportObject>(state => {
     const resourceType = dashboardId

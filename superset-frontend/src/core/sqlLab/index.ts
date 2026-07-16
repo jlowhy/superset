@@ -43,8 +43,9 @@ import {
   postStopQuery,
   Query,
 } from 'src/SqlLab/actions/sqlLab';
-import { RootState, store } from 'src/views/store';
+import { RootState, store, type AppDispatch } from 'src/views/store';
 import { AnyListenerPredicate } from '@reduxjs/toolkit';
+import type { AnyAction } from 'redux';
 import type { QueryEditor, SqlLabRootState } from 'src/SqlLab/types';
 import { newQueryTabName } from 'src/SqlLab/utils/newQueryTabName';
 import { Database, Disposable } from '../models';
@@ -58,6 +59,15 @@ import {
 } from './models';
 
 const { CTASMethod } = sqlLabApi;
+
+// AppDispatch includes the thunk middleware signature, so thunk and concrete
+// action creators can be dispatched without casting the store's dispatch.
+// Read `store.dispatch` lazily on each call so the module can be imported
+// before the store is fully initialized (e.g. mocked stores in tests).
+const dispatch = ((action: unknown) =>
+  (store.dispatch as AppDispatch)(
+    action as Parameters<AppDispatch>[0],
+  )) as AppDispatch;
 
 const getSqlLabState = () => {
   const { sqlLab }: { sqlLab: SqlLabRootState['sqlLab'] } = store.getState();
@@ -335,7 +345,7 @@ const predicate = (actionType: string): AnyListenerPredicate<RootState> => {
   // This ID never changes for a tab, ensuring stable event routing
   const registrationImmutableId = getActiveEditorImmutableId();
 
-  return action => {
+  return (action: AnyAction) => {
     if (action.type !== actionType) return false;
 
     // If we don't have a registration ID, don't filter events
@@ -559,7 +569,7 @@ const createTab: typeof sqlLabApi.createTab = async (
     name,
   };
 
-  store.dispatch(addQueryEditor(newQueryEditor) as any);
+  dispatch(addQueryEditor(newQueryEditor));
 
   // Get the newly created tab
   const updatedState = store.getState() as SqlLabRootState;
@@ -580,14 +590,14 @@ const createTab: typeof sqlLabApi.createTab = async (
 const closeTab: typeof sqlLabApi.closeTab = async (tabId: string) => {
   const queryEditor = findQueryEditor(tabId);
   if (queryEditor) {
-    store.dispatch({ type: REMOVE_QUERY_EDITOR, queryEditor });
+    dispatch({ type: REMOVE_QUERY_EDITOR, queryEditor });
   }
 };
 
 const setActiveTab: typeof sqlLabApi.setActiveTab = async (tabId: string) => {
   const queryEditor = findQueryEditor(tabId);
   if (queryEditor) {
-    store.dispatch(setActiveQueryEditor(queryEditor as QueryEditor));
+    dispatch(setActiveQueryEditor(queryEditor as QueryEditor));
   }
 };
 
@@ -655,8 +665,7 @@ const executeQuery: typeof sqlLabApi.executeQuery = async options => {
     updateTabState,
   };
 
-  // Cast to any because store.dispatch type doesn't include thunk middleware types
-  store.dispatch(runQueryAction(query) as any);
+  dispatch(runQueryAction(query));
 
   return queryId;
 };
@@ -667,9 +676,9 @@ const cancelQuery: typeof sqlLabApi.cancelQuery = async (queryId: string) => {
 
   if (query) {
     // Dispatch stopQueryAction to emit STOP_QUERY event for onDidQueryStop listeners
-    store.dispatch(stopQueryAction(query));
+    dispatch(stopQueryAction(query));
     // Dispatch postStopQuery to send HTTP request to cancel on server
-    store.dispatch(postStopQuery(query as any) as any);
+    dispatch(postStopQuery(query as any));
   }
 };
 
@@ -678,7 +687,7 @@ const setDatabase: typeof sqlLabApi.setDatabase = async (
 ) => {
   const queryEditor = findQueryEditor(activeEditorId());
   if (queryEditor) {
-    store.dispatch(queryEditorSetDb(queryEditor, databaseId));
+    dispatch(queryEditorSetDb(queryEditor, databaseId));
   }
 };
 
@@ -686,18 +695,18 @@ const setCatalog: typeof sqlLabApi.setCatalog = async (
   catalog: string | null,
 ) => {
   const queryEditor = findQueryEditor(activeEditorId());
-  store.dispatch(queryEditorSetCatalog(queryEditor ?? null, catalog));
+  dispatch(queryEditorSetCatalog(queryEditor ?? null, catalog));
 };
 
 const setSchema: typeof sqlLabApi.setSchema = async (schema: string | null) => {
   const queryEditor = findQueryEditor(activeEditorId());
-  store.dispatch(queryEditorSetSchema(queryEditor ?? null, schema));
+  dispatch(queryEditorSetSchema(queryEditor ?? null, schema));
 };
 
 const setActivePanel: typeof sqlLabApi.setActivePanel = async (
   panelId: string,
 ) => {
-  store.dispatch({ type: SET_ACTIVE_SOUTHPANE_TAB, tabId: panelId });
+  dispatch({ type: SET_ACTIVE_SOUTHPANE_TAB, tabId: panelId });
 };
 
 export const sqlLab: typeof sqlLabApi = {

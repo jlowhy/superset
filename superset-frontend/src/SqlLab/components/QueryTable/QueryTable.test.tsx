@@ -17,7 +17,7 @@
  * under the License.
  */
 import { isValidElement } from 'react';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import configureStore from 'redux-mock-store';
 import userEvent from '@testing-library/user-event';
 import QueryTable from 'src/SqlLab/components/QueryTable';
@@ -46,7 +46,9 @@ describe('QueryTable', () => {
   });
 
   test('renders a proper table', () => {
-    const mockStore = configureStore([thunk]);
+    const mockStore = configureStore([thunk] as Parameters<
+      typeof configureStore
+    >[0]);
     const { container } = render(<QueryTable {...mockedProps} />, {
       store: mockStore({ user }),
     });
@@ -63,7 +65,9 @@ describe('QueryTable', () => {
   });
 
   test('renders empty table when no queries provided', () => {
-    const mockStore = configureStore([thunk]);
+    const mockStore = configureStore([thunk] as Parameters<
+      typeof configureStore
+    >[0]);
     const { container } = render(
       <QueryTable {...{ ...mockedProps, queries: [] }} />,
       { store: mockStore({ user }) },
@@ -81,7 +85,9 @@ describe('QueryTable', () => {
   });
 
   test('renders with custom displayLimit', () => {
-    const mockStore = configureStore([thunk]);
+    const mockStore = configureStore([thunk] as Parameters<
+      typeof configureStore
+    >[0]);
     const customProps = {
       ...mockedProps,
       displayLimit: 1,
@@ -100,7 +106,9 @@ describe('QueryTable', () => {
   });
 
   test('renders View button when query has resultsKey', () => {
-    const mockStore = configureStore([thunk]);
+    const mockStore = configureStore([thunk] as Parameters<
+      typeof configureStore
+    >[0]);
     const propsWithResults = {
       ...mockedProps,
       columns: ['started', 'duration', 'rows', 'results'],
@@ -114,7 +122,9 @@ describe('QueryTable', () => {
   });
 
   test('does not render View button when query has no resultsKey', () => {
-    const mockStore = configureStore([thunk]);
+    const mockStore = configureStore([thunk] as Parameters<
+      typeof configureStore
+    >[0]);
     const queryWithoutResults = {
       ...successfulQuery,
       resultsKey: null,
@@ -134,7 +144,9 @@ describe('QueryTable', () => {
   });
 
   test('clicking View button opens data preview modal', async () => {
-    const mockStore = configureStore([thunk]);
+    const mockStore = configureStore([thunk] as Parameters<
+      typeof configureStore
+    >[0]);
     const propsWithResults = {
       ...mockedProps,
       columns: ['started', 'duration', 'rows', 'results'],
@@ -158,7 +170,9 @@ describe('QueryTable', () => {
   });
 
   test('modal closes when exiting', async () => {
-    const mockStore = configureStore([thunk]);
+    const mockStore = configureStore([thunk] as Parameters<
+      typeof configureStore
+    >[0]);
     const propsWithResults = {
       ...mockedProps,
       columns: ['started', 'duration', 'rows', 'results'],

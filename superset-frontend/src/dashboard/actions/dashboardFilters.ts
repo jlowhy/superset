@@ -18,7 +18,7 @@
  */
 /* eslint-disable camelcase */
 import { JsonObject } from '@superset-ui/core';
-import { Dispatch } from 'redux';
+import { Dispatch, AnyAction } from 'redux';
 import { DashboardLayout, GetState } from '../types';
 
 // util function to make sure filter is a valid slice in current dashboard
@@ -42,7 +42,7 @@ export function changeFilter(
   merge: boolean,
 ) {
   return (
-    dispatch: Dispatch,
+    dispatch: Dispatch<AnyAction>,
     getState: GetState,
   ): ChangeFilterAction | JsonObject => {
     if (isValidFilter(getState, chartId)) {
@@ -69,7 +69,7 @@ interface UpdateDirectPathToFilterAction {
 
 export function updateDirectPathToFilter(chartId: number, path: string[]) {
   return (
-    dispatch: Dispatch,
+    dispatch: Dispatch<AnyAction>,
     getState: GetState,
   ): UpdateDirectPathToFilterAction | JsonObject => {
     if (isValidFilter(getState, chartId)) {
@@ -92,8 +92,8 @@ interface UpdateLayoutComponentsAction {
 
 export function updateLayoutComponents(
   components: DashboardLayout,
-): (dispatch: Dispatch) => void {
-  return (dispatch: Dispatch) => {
+): (dispatch: Dispatch<AnyAction>) => void {
+  return (dispatch: Dispatch<AnyAction>) => {
     dispatch({
       type: UPDATE_LAYOUT_COMPONENTS,
       components,
@@ -110,8 +110,8 @@ interface UpdateDashboardFiltersScopeAction {
 
 export function updateDashboardFiltersScope(
   scopes: JsonObject,
-): (dispatch: Dispatch) => void {
-  return (dispatch: Dispatch) => {
+): (dispatch: Dispatch<AnyAction>) => void {
+  return (dispatch: Dispatch<AnyAction>) => {
     dispatch({
       type: UPDATE_DASHBOARD_FILTERS_SCOPE,
       scopes,

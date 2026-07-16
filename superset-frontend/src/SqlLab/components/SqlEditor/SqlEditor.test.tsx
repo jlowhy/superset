@@ -143,7 +143,7 @@ const logAction: Middleware = () => next => action => {
   if (typeof action === 'function') {
     return next(action);
   }
-  actions.push(action);
+  actions.push(action as Action);
   return next(action);
 };
 
@@ -151,7 +151,9 @@ const createStore = (initState: object) =>
   setupStore({
     disableDebugger: true,
     initialState: initState,
-    rootReducers: reducers,
+    rootReducers: reducers as unknown as NonNullable<
+      Parameters<typeof setupStore>[0]
+    >['rootReducers'],
     middleware: getDefaultMiddleware =>
       getDefaultMiddleware().concat(api.middleware, logAction),
   });

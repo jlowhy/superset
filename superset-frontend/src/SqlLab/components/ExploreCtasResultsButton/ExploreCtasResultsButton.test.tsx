@@ -18,7 +18,7 @@
  */
 import configureStore from 'redux-mock-store';
 import fetchMock from 'fetch-mock';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { fireEvent, render, waitFor } from 'spec/helpers/testing-library';
 import { Store } from 'redux';
 import { SupersetClientClass } from '@superset-ui/core';
@@ -28,7 +28,7 @@ import ExploreCtasResultsButton, {
   ExploreCtasResultsButtonProps,
 } from 'src/SqlLab/components/ExploreCtasResultsButton';
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureStore>[0];
 const mockStore = configureStore(middlewares);
 
 const getOrCreateTableEndpoint = `glob:*/api/v1/dataset/get_or_create/`;

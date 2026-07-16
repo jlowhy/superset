@@ -18,7 +18,7 @@
  */
 
 import configureStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { Store } from 'redux';
 import {
   render,
@@ -46,7 +46,7 @@ jest.mock('src/core/editors', () => ({
   ),
 }));
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureStore>[0];
 const mockStore = configureStore(middlewares);
 const setup = (
   otherProps: Partial<TemplateParamsEditorProps> = {},

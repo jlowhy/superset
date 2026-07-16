@@ -25,7 +25,8 @@ import React, {
   Dispatch,
   SetStateAction,
 } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import {
   isFeatureEnabled,
   FeatureFlag,
@@ -310,7 +311,7 @@ export const useExploreAdditionalActionsMenu = (
 ): UseExploreAdditionalActionsMenuReturn => {
   const theme = useTheme();
   const { addDangerToast, addSuccessToast } = useToasts();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
   const [dashboardSearchTerm, setDashboardSearchTerm] = useState('');
   const deferredDashboardSearchTerm = useDeferredValue(dashboardSearchTerm);

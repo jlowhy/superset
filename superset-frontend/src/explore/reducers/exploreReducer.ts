@@ -188,7 +188,7 @@ interface SetCompatibilityAction {
   compatibilityLoading: boolean;
 }
 
-type ExploreAction =
+export type ExploreAction =
   | DynamicPluginControlsReadyAction
   | ToggleFaveStarAction
   | PostDatasourceStartedAction

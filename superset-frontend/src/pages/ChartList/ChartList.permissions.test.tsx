@@ -73,7 +73,6 @@ const createMockStore = (initialState: any = {}) =>
       common: (state = initialState.common || {}, _action: any) => state,
       charts: (state = initialState.charts || {}, _action: any) => state,
     },
-    preloadedState: initialState,
     middleware: getDefaultMiddleware =>
       getDefaultMiddleware({
         serializableCheck: false,

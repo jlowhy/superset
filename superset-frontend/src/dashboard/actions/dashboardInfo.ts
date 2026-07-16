@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { Dispatch } from 'redux';
+import { Dispatch, AnyAction } from 'redux';
 import { t } from '@apache-superset/core/translation';
 import { makeApi, getClientErrorObject } from '@superset-ui/core';
 import { addDangerToast } from 'src/components/MessageToasts/actions';
@@ -62,7 +62,7 @@ export const saveChartConfiguration =
     chartConfiguration?: ChartConfiguration;
     globalChartConfiguration?: GlobalChartCrossFilterConfig;
   }) =>
-  async (dispatch: Dispatch, getState: () => RootState) => {
+  async (dispatch: Dispatch<AnyAction>, getState: () => RootState) => {
     dispatch({
       type: SAVE_CHART_CONFIG_BEGIN,
       chartConfiguration,
@@ -117,7 +117,7 @@ export function setCrossFiltersEnabled(crossFiltersEnabled: boolean) {
 }
 
 export function saveFilterBarOrientation(orientation: FilterBarOrientation) {
-  return async (dispatch: Dispatch, getState: () => RootState) => {
+  return async (dispatch: Dispatch<AnyAction>, getState: () => RootState) => {
     const { id, metadata } = getState().dashboardInfo;
     const updateDashboard = createUpdateDashboardApi(id);
     try {
@@ -155,7 +155,7 @@ export function saveFilterBarOrientation(orientation: FilterBarOrientation) {
 
 export function saveCrossFiltersSetting(crossFiltersEnabled: boolean) {
   return async function saveCrossFiltersSettingThunk(
-    dispatch: Dispatch,
+    dispatch: Dispatch<AnyAction>,
     getState: () => RootState,
   ) {
     const { id, metadata } = getState().dashboardInfo;

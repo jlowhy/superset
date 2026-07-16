@@ -26,7 +26,7 @@ import {
   ChartCustomizationDivider,
 } from '@superset-ui/core';
 import type { FormInstance } from '@superset-ui/core/components';
-import { useDispatch } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { updateCascadeParentIds } from 'src/dashboard/actions/nativeFilters';
 import type { FiltersConfigFormHandle } from '../FiltersConfigForm/FiltersConfigForm';
 import {
@@ -104,7 +104,7 @@ export function useModalSaveLogic({
   canBeUsedAsDependency,
   resetForm,
 }: ModalSaveLogicParams): ModalSaveLogic {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const cleanDeletedParents = useCallback(
     (values: NativeFiltersForm | null) => {

@@ -17,7 +17,7 @@
  * under the License.
  */
 import configureStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import {
   render,
   screen,
@@ -61,7 +61,7 @@ const splitSaveBtnProps = {
   },
 };
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureStore>[0];
 const mockStore = configureStore(middlewares);
 
 // eslint-disable-next-line no-restricted-globals -- TODO: Migrate from describe blocks

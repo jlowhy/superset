@@ -205,6 +205,19 @@ jest.mock('@superset-ui/core', () => ({
   }),
 }));
 
+jest.mock('react-redux', () => ({
+  ...jest.requireActual('react-redux'),
+  useDispatch: jest.fn(),
+}));
+
+const { useDispatch: actualUseDispatch } = jest.requireActual('react-redux');
+
+beforeEach(() => {
+  (reactRedux.useDispatch as unknown as jest.Mock).mockImplementation(
+    actualUseDispatch,
+  );
+});
+
 // extract text from embedded html tags
 // source: https://polvara.me/posts/five-things-you-didnt-know-about-testing-library
 const getTextInHTMLTags =
@@ -285,9 +298,10 @@ test('filter card with dependency', () => {
 });
 
 test('focus filter on filter card dependency click', () => {
-  const useDispatchMock = jest.spyOn(reactRedux, 'useDispatch');
   const dummyDispatch = jest.fn();
-  useDispatchMock.mockReturnValue(dummyDispatch);
+  (reactRedux.useDispatch as unknown as jest.Mock).mockReturnValue(
+    dummyDispatch,
+  );
 
   const filter = {
     ...baseFilter,

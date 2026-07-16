@@ -170,7 +170,12 @@ const mockNonExamplesDB = Array.from({ length: 2 })
     },
   }));
 
-const useSelectorMock = jest.spyOn(reactRedux, 'useSelector');
+jest.mock('react-redux', () => ({
+  ...jest.requireActual('react-redux'),
+  useSelector: jest.fn(),
+}));
+
+const useSelectorMock = reactRedux.useSelector as unknown as jest.Mock;
 
 const getDatabaseWithFileFiterMockUrl =
   'glob:*api/v1/database/?q=(filters:!((col:allow_file_upload,opr:upload_is_enabled,value:!t)))';

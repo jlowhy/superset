@@ -81,7 +81,6 @@ const createMockStore = (initialState: any = {}) =>
       dashboards: (state = initialState.dashboards || {}, _action: any) =>
         state,
     },
-    preloadedState: initialState,
     middleware: getDefaultMiddleware =>
       getDefaultMiddleware({
         serializableCheck: false,

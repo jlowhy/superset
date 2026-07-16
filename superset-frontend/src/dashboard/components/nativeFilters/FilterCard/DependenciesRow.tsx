@@ -17,7 +17,7 @@
  * under the License.
  */
 import { memo, useCallback, useMemo } from 'react';
-import { useDispatch } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { t } from '@apache-superset/core/translation';
 import { useTruncation } from '@superset-ui/core';
 import { css, useTheme } from '@apache-superset/core/theme';
@@ -39,7 +39,7 @@ const DependencyValue = ({
   dependency,
   hasSeparator,
 }: DependencyValueProps) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const handleClick = useCallback(() => {
     dispatch(setDirectPathToChild([dependency.id]));
   }, [dependency.id, dispatch]);

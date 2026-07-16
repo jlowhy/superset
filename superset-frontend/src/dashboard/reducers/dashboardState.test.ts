@@ -17,7 +17,7 @@
  * under the License.
  */
 import configureMockStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import dashboardStateReducer from './dashboardState';
 import {
   ADD_SLICE,
@@ -49,7 +49,7 @@ type DashboardStateReducer = (
 const typedDashboardStateReducer =
   dashboardStateReducer as DashboardStateReducer;
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureMockStore>[0];
 const mockStore = configureMockStore(middlewares);
 
 // Helper function to create mock dashboard state with proper types

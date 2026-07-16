@@ -21,6 +21,7 @@ import {
   ConfigureStoreOptions,
   createListenerMiddleware,
   StoreEnhancer,
+  Tuple,
 } from '@reduxjs/toolkit';
 import type { AnyAction } from 'redux';
 import {
@@ -28,7 +29,7 @@ import {
   useSelector,
   type TypedUseSelectorHook,
 } from 'react-redux';
-import thunk, { type ThunkDispatch } from 'redux-thunk';
+import { thunk, type ThunkDispatch } from 'redux-thunk';
 import { api } from 'src/hooks/apiResources/queryApi';
 import messageToastReducer from 'src/components/MessageToasts/reducers';
 import charts from 'src/components/Chart/chartReducer';
@@ -107,7 +108,7 @@ const getMiddleware: ConfigureStoreOptions['middleware'] =
             warnAfter: 200,
           },
         }).concat(listenerMiddleware.middleware, logger, api.middleware)
-      : [listenerMiddleware.middleware, thunk, logger, api.middleware];
+      : new Tuple(listenerMiddleware.middleware, thunk, logger, api.middleware);
 
 // TODO: This reducer is a combination of the Dashboard and Explore reducers.
 // The correct way of handling this is to unify the actions and reducers from both
@@ -161,7 +162,7 @@ const reducers = {
 export function setupStore({
   disableDebugger = false,
   initialState = getInitialState(bootstrapData),
-  rootReducers = reducers,
+  rootReducers = reducers as unknown as ConfigureStoreOptions['reducer'],
   ...overrides
 }: {
   disableDebugger?: boolean;
@@ -176,7 +177,8 @@ export function setupStore({
     },
     middleware: getMiddleware,
     devTools: process.env.WEBPACK_MODE === 'development' && !disableDebugger,
-    enhancers: [persistSqlLabStateEnhancer as StoreEnhancer],
+    enhancers: getDefaultEnhancers =>
+      getDefaultEnhancers().concat(persistSqlLabStateEnhancer as StoreEnhancer),
     ...overrides,
   });
 }

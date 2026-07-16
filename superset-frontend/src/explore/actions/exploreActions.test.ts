@@ -21,6 +21,7 @@ import { SupersetClient } from '@superset-ui/core';
 import { defaultState } from 'src/explore/store';
 import exploreReducer, {
   ExploreState,
+  ExploreAction,
 } from 'src/explore/reducers/exploreReducer';
 import * as actions from 'src/explore/actions/exploreActions';
 
@@ -86,14 +87,18 @@ describe('reducers', () => {
   test('Does not set a control value if control does not exist', () => {
     const newState = exploreReducer(
       defaultState as unknown as ExploreState,
-      actions.setControlValue('NEW_FIELD', 'x', []) as AnyAction,
+      actions.setControlValue('NEW_FIELD', 'x', []) as unknown as ExploreAction,
     );
     expect(newState.controls.NEW_FIELD).toBeUndefined();
   });
   test('setControlValue works as expected with a Select control', () => {
     const newState = exploreReducer(
       defaultState as unknown as ExploreState,
-      actions.setControlValue('y_axis_format', '$,.2f', []) as AnyAction,
+      actions.setControlValue(
+        'y_axis_format',
+        '$,.2f',
+        [],
+      ) as unknown as ExploreAction,
     );
     expect(newState.controls.y_axis_format.value).toBe('$,.2f');
     expect(newState.form_data.y_axis_format).toBe('$,.2f');
@@ -136,7 +141,11 @@ describe('reducers', () => {
     const swappedMetrics = [METRICS[1], METRICS[0]];
     const newState = exploreReducer(
       mockedState as unknown as ExploreState,
-      actions.setControlValue('metrics', swappedMetrics, []) as AnyAction,
+      actions.setControlValue(
+        'metrics',
+        swappedMetrics,
+        [],
+      ) as unknown as ExploreAction,
     );
 
     const expectedColumnConfig = {
@@ -204,7 +213,11 @@ describe('reducers', () => {
 
     const newState = exploreReducer(
       mockedState as unknown as ExploreState,
-      actions.setControlValue('metrics', updatedMetrics, []) as AnyAction,
+      actions.setControlValue(
+        'metrics',
+        updatedMetrics,
+        [],
+      ) as unknown as ExploreAction,
     );
 
     const expectedColumnConfig = {
@@ -225,7 +238,9 @@ describe('reducers', () => {
   test('setStashFormData works as expected with fieldNames', () => {
     const newState = exploreReducer(
       defaultState as unknown as ExploreState,
-      actions.setStashFormData(true, ['y_axis_format']) as AnyAction,
+      actions.setStashFormData(true, [
+        'y_axis_format',
+      ]) as unknown as ExploreAction,
     );
     expect(newState.hiddenFormData).toEqual({
       y_axis_format: defaultState.form_data.y_axis_format,
@@ -233,7 +248,9 @@ describe('reducers', () => {
     expect(newState.form_data.y_axis_format).toBeFalsy();
     const updatedState = exploreReducer(
       newState,
-      actions.setStashFormData(false, ['y_axis_format']) as AnyAction,
+      actions.setStashFormData(false, [
+        'y_axis_format',
+      ]) as unknown as ExploreAction,
     );
     expect(updatedState.hiddenFormData!.y_axis_format).toBeFalsy();
     expect(updatedState.form_data.y_axis_format).toEqual(

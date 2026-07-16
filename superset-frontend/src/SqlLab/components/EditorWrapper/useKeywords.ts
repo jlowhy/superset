@@ -19,6 +19,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useStore } from 'react-redux';
 import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
+import type { RootState } from 'src/views/store';
 import { t } from '@apache-superset/core/translation';
 import { getExtensionsRegistry } from '@superset-ui/core';
 
@@ -103,7 +104,7 @@ export function useKeywords(
     }
   }, [dispatch, isError]);
 
-  const store = useStore();
+  const store = useStore<RootState>();
   const apiState = store.getState()[api.reducerPath];
 
   // Normalize catalog for comparison (null/undefined both mean "no catalog")

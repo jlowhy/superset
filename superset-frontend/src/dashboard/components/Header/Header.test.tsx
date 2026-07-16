@@ -199,6 +199,11 @@ jest.mock('src/dashboard/hooks/useAutoRefreshTabPause', () => ({
   useAutoRefreshTabPause: jest.fn(),
 }));
 
+jest.mock('redux', () => ({
+  ...jest.requireActual('redux'),
+  bindActionCreators: jest.fn(),
+}));
+
 const useAutoRefreshContextMock = jest.requireMock(
   'src/dashboard/contexts/AutoRefreshContext',
 ).useAutoRefreshContext as jest.Mock;
@@ -209,7 +214,7 @@ const useAutoRefreshTabPauseMock = jest.requireMock(
   'src/dashboard/hooks/useAutoRefreshTabPause',
 ).useAutoRefreshTabPause as jest.Mock;
 beforeAll(() => {
-  jest.spyOn(redux, 'bindActionCreators').mockImplementation(() => ({
+  (redux.bindActionCreators as jest.Mock).mockImplementation(() => ({
     addSuccessToast,
     addDangerToast,
     addWarningToast,
@@ -950,7 +955,7 @@ test('should call setShowUnsavedChangesModal(false) on cancel', async () => {
 test('should clear history and unsaved changes when entering edit mode', () => {
   const clearDashboardHistory = jest.fn();
 
-  jest.spyOn(redux, 'bindActionCreators').mockImplementation(() => ({
+  (redux.bindActionCreators as jest.Mock).mockImplementation(() => ({
     addSuccessToast,
     addDangerToast,
     addWarningToast,

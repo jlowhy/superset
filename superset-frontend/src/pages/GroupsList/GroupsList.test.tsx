@@ -19,7 +19,7 @@
 
 import fetchMock from 'fetch-mock';
 import configureStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import {
   render,
   screen,
@@ -33,7 +33,9 @@ import { QueryParamProvider } from 'use-query-params';
 import { ReactRouter5Adapter } from 'use-query-params/adapters/react-router-5';
 import GroupsList from './index';
 
-const mockStore = configureStore([thunk]);
+const mockStore = configureStore([thunk] as Parameters<
+  typeof configureStore
+>[0]);
 const store = mockStore({});
 
 const mockUser = {

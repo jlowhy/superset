@@ -17,7 +17,7 @@
  * under the License.
  */
 import configureStore from 'redux-mock-store';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 import { Store } from 'redux';
 
 import {
@@ -33,7 +33,7 @@ import QueryLimitSelect, {
   convertToShortNum,
 } from 'src/SqlLab/components/QueryLimitSelect';
 
-const middlewares = [thunk];
+const middlewares = [thunk] as Parameters<typeof configureStore>[0];
 const mockStore = configureStore(middlewares);
 
 jest.mock('@superset-ui/core/components/Select/Select', () => () => (

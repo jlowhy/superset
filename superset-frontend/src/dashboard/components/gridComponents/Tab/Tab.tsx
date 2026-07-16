@@ -27,7 +27,8 @@ import {
   type Ref,
 } from 'react';
 import classNames from 'classnames';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from 'src/SqlLab/hooks/useAppDispatch';
 import { styled } from '@apache-superset/core/theme';
 import { t } from '@apache-superset/core/translation';
 
@@ -152,7 +153,7 @@ interface DragDropChildProps {
 }
 
 const Tab = (props: TabProps): ReactElement => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const canEdit = useSelector(
     (state: RootState) => state.dashboardInfo.dash_edit_perm,
   );
