@@ -16,13 +16,16 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { ReactNode } from 'react';
 import { t } from '@apache-superset/core/translation';
 import { tn } from '@apache-superset/core/translation';
 
 import type { ErrorMessageComponentProps } from './types';
-import { IssueCode } from './IssueCode';
 import { ErrorAlert } from './ErrorAlert';
+import {
+  ChartEditorHelp,
+  isVisualizationSource,
+  renderIssueCodes,
+} from './errorMessageUtils';
 
 interface TimeoutErrorExtra {
   issue_codes: {
@@ -40,9 +43,7 @@ export function TimeoutErrorMessage({
 }: ErrorMessageComponentProps<TimeoutErrorExtra>) {
   const { extra, level } = error;
 
-  const isVisualization = (
-    ['dashboard', 'explore'] as (string | undefined)[]
-  ).includes(source);
+  const isVisualization = isVisualizationSource(source);
 
   const subtitle = isVisualization
     ? tn(
@@ -63,29 +64,10 @@ export function TimeoutErrorMessage({
       <p>
         {t('This may be triggered by:')}
         <br />
-        {extra.issue_codes
-          .map<ReactNode>(issueCode => <IssueCode {...issueCode} />)
-          .reduce((prev, curr) => [prev, <br />, curr])}
+        {renderIssueCodes(extra.issue_codes)}
       </p>
       {isVisualization && extra.editors && (
-        <>
-          <br />
-          <p>
-            {tn(
-              'Please reach out to the Chart Editor for assistance.',
-              'Please reach out to the Chart Editors for assistance.',
-              extra.editors.length,
-            )}
-          </p>
-          <p>
-            {tn(
-              'Chart Editor: %s',
-              'Chart Editors: %s',
-              extra.editors.length,
-              extra.editors.join(', '),
-            )}
-          </p>
-        </>
+        <ChartEditorHelp editors={extra.editors} />
       )}
     </>
   );

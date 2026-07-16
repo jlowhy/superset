@@ -20,7 +20,7 @@ import { Icons } from '@superset-ui/core/components';
 import { t } from '@apache-superset/core/translation';
 import { useTheme } from '@apache-superset/core/theme';
 
-interface IssueCodeProps {
+export interface IssueCodeProps {
   code: number;
   message: string;
 }

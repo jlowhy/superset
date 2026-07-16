@@ -16,15 +16,14 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-import { ReactNode } from 'react';
 import { t } from '@apache-superset/core/translation';
 import { tn } from '@apache-superset/core/translation';
 import levenshtein from 'js-levenshtein';
 
 import { List } from '@superset-ui/core/components';
 import { ErrorMessageComponentProps } from './types';
-import { IssueCode } from './IssueCode';
 import { ErrorAlert } from './ErrorAlert';
+import { renderIssueCodes } from './errorMessageUtils';
 
 interface ParameterErrorExtra {
   undefined_parameters?: string[];
@@ -105,10 +104,7 @@ export function ParameterErrorMessage({
         )}
         {triggerMessage}
         <br />
-        {extra.issue_codes.length > 0 &&
-          extra.issue_codes
-            .map<ReactNode>(issueCode => <IssueCode {...issueCode} />)
-            .reduce((prev, curr) => [prev, <br />, curr])}
+        {renderIssueCodes(extra.issue_codes)}
       </p>
     </>
   );

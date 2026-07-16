@@ -18,12 +18,15 @@
  */
 import { ReactNode } from 'react';
 import { t } from '@apache-superset/core/translation';
-import { tn } from '@apache-superset/core/translation';
 
 import type { ErrorMessageComponentProps } from './types';
-import { IssueCode } from './IssueCode';
 import { ErrorAlert } from './ErrorAlert';
 import { CustomDocLink, CustomDocLinkProps } from './CustomDocLink';
+import {
+  ChartEditorHelp,
+  isVisualizationSource,
+  renderIssueCodes,
+} from './errorMessageUtils';
 
 interface DatabaseErrorExtra {
   editors?: string[];
@@ -43,7 +46,7 @@ export function DatabaseErrorMessage({
 }: ErrorMessageComponentProps<DatabaseErrorExtra | null>) {
   const { extra, level, message } = error;
 
-  const isVisualization = ['dashboard', 'explore'].includes(source || '');
+  const isVisualization = isVisualizationSource(source);
   const [firstLine, ...remainingLines] = message.split('\n');
   const alertDescription =
     remainingLines.length > 0 ? remainingLines.join('\n') : null;
@@ -67,30 +70,10 @@ export function DatabaseErrorMessage({
       <p>
         {t('This may be triggered by:')}
         <br />
-        {extra.issue_codes?.flatMap((issueCode, idx, arr) => [
-          <IssueCode {...issueCode} key={issueCode.code} />,
-          idx < arr.length - 1 ? <br key={`br-${issueCode.code}`} /> : null,
-        ])}
+        {renderIssueCodes(extra.issue_codes ?? [])}
       </p>
       {isVisualization && extra.editors && (
-        <>
-          <br />
-          <p>
-            {tn(
-              'Please reach out to the Chart Editor for assistance.',
-              'Please reach out to the Chart Editors for assistance.',
-              extra.editors.length,
-            )}
-          </p>
-          <p>
-            {tn(
-              'Chart Editor: %s',
-              'Chart Editors: %s',
-              extra.editors.length,
-              extra.editors.join(', '),
-            )}
-          </p>
-        </>
+        <ChartEditorHelp editors={extra.editors} />
       )}
     </>
   );
