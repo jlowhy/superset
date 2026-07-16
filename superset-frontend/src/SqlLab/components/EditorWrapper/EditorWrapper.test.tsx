@@ -121,6 +121,17 @@ describe('EditorWrapper', () => {
     setup(defaultQueryEditor, store);
 
     await waitFor(() => expect(MockEditorHost).toHaveBeenCalled());
+    // Wait for async autocomplete data (schemas, function names) to resolve and
+    // flush their renders so the render count is stable before measuring the
+    // effect of a cursor change. Otherwise a late data-driven render can be
+    // misattributed to the cursor update.
+    let previousCount = -1;
+    await waitFor(() => {
+      const currentCount = MockEditorHost.mock.calls.length;
+      const settled = currentCount === previousCount;
+      previousCount = currentCount;
+      expect(settled).toBe(true);
+    });
     const renderCountBeforeCursor = MockEditorHost.mock.calls.length;
     const updatedCursorPosition = { row: 1, column: 9 };
     act(() => {
